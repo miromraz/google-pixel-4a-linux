@@ -2,7 +2,7 @@
 
 Native Linux with BengalOS and Phosh on the **Google Pixel 4a LTE** (`sunfish`, Qualcomm SM7150). The Pixel 4a 5G (`bramble`) is a different device.
 
-**Development port · 19 December 2026.** The phone boots Linux. This repository documents the port while work continues on a reproducible installation and recovery path.
+**Development port · 20 December 2026.** The Pixel booted Linux 7.4-rc7 from RAM and returned to its usual 7.2.8 kernel on the next restart. There is no public installer yet.
 
 ## Hardware support
 
@@ -22,7 +22,13 @@ These are results from one development handset. December results span several de
 | Suspend | Partial | Earlier builds completed multi-hour suspend-to-idle tests. Deep sleep remains unconfirmed. |
 | Sensors and GPS | Partial | Accelerometer, light, proximity and magnetometer readings worked in November. Satellite reception was observed, but a position fix remains unconfirmed. |
 | Fingerprint | Unverified | Enrollment and identification with a real finger still need verification. |
-| U-Boot review candidate | Build only | The new candidate cross-compiles. Bootloader handoff, USB modes, watchdog and EFI boot need device testing. |
+| U-Boot | Tested on device | A development build of 2027.01-rc4 with a USB clock fix accepted console commands and transferred a 96 MiB disk image to RAM over Fastboot. |
+
+## What the 7.4-rc7 trial covered
+
+The phone booted `7.4.0-rc7-sm7150-sunfish-review4` with BengalOS 0.26.1210.2. SSH worked over USB and Wi-Fi, including after one 20-second suspend-to-idle test. Wi-Fi SSH took a second attempt after wake. The modem and both DSPs started. The rear camera driver retried its first sensor ID read and then attached. Older kernels also logged this retry. Camera capture and calls on this kernel still need testing.
+
+U-Boot loaded the boot manager and kernel from a temporary EFI disk. The matching modules and two module loading rules were staged on the phone and removed or restored after the trial. Both Android boot slots and the default EFI entry matched their pre-test hashes after reboot.
 
 ## Installation and recovery
 
@@ -38,7 +44,7 @@ Before an installation guide can be published, the project needs a matching imag
 | Linux | [Earlier integration base](https://github.com/miromraz/linux/tree/56319b1e6c12cecd49de033852b0e0f15fccb1f3) and [six microphone changes](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b). This combination has not been built or booted. |
 | Distribution | [Earlier Mobian port](https://github.com/miromraz/mobian-pixel4a-port) for historical context. The current BengalOS recipe and complete kernel series are still under publication review. |
 
-The intended boot path runs from the stock bootloader through U-Boot to Linux via EFI. The next upstream tasks are to compare the device tree against current Qualcomm work, isolate reusable driver fixes and validate the new U-Boot candidate independently of kernel changes.
+The working boot chain starts with Google’s bootloader, then U-Boot and systemd-boot. The public U-Boot candidate linked above predates the USB clock fix. On this handset, starting an earlier build from Fastboot masked a USB console failure that appeared when the same build was installed.
 
 ## Credits and related ports
 
