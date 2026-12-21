@@ -64,6 +64,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Front PNG | ![Worked earlier] | integ5g · v8i | The app switched sensors and saved an 8 MP front PNG. |
 | Self-timer and guides | ![Working] | review6 · v8p | The three-second timer ran with the grid visible on each camera. |
 | Exposure lock | ![Working] | review6 · v8p | After the timing fix, the front JPEG and DNG both recorded −⅔ EV at ISO 615 and 30 ms. |
+| Rear video exposure with torch | ![Working] | review6 · v8p | In a 209-frame 1080p clip, mean brightness fell from 159 on Auto to 104 at −1 EV and rose to 217 at +1 EV. Both changes exceeded the four-level threshold. |
 | Video exposure in dim light | ![Partial] | review6 · v8p | The bright-scene check failed in a dark scene. +1 EV and Auto reached the same exposure target. The front still test measured a different operation. |
 | White balance | ![Partial] | integ5c trial | 312 of 320 grid comparisons were within 0.01%. The later host check matched all 320. A host result cannot establish live color fidelity. |
 | Local tone processing | ![Partial] | review6 · v8o | Local tone processing ran on a 4032 × 3024 rear JPEG. No matched scene establishes shadow detail or highlight retention. |
@@ -76,7 +77,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Automatic hybrid focus | ![Worked earlier] | integ5g · v8g | A 2016 × 1512 run acquired focus in 1.83 seconds with contrast and phase measurements. Continuous tracking remains open. |
+| Automatic hybrid focus | ![Partial] | review6 · v8p | Autofocus reported a lock under the torch. Only the earlier v8g run confirmed both contrast and phase measurements in a 1.83-second acquisition. Tracking and sharpness remain open. |
 | Tap focus | ![Partial] | review6 · v8o | The metered request used the tapped region, but autofocus failed in dim light. Earlier v8n contrast focus worked without phase estimates in 57 samples. |
 | Video focus | ![Partial] | review6 · v8o | Tap and double-tap changed and cleared the guide during a 156-frame recording. Lens movement was observed on integ5h with v8n. Subject tracking remains unverified. |
 | Optical stabilization | ![Partial] | 11 Dec | The controller responded. The test motion was outside the relevant frequency band. No trustworthy blur reduction measurement. |
@@ -103,7 +104,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | --- | --- | --- | --- |
 | Rear image correction | ![Partial] | integ5g / 5h | Automatic white balance and local tone processing ran. No comparison across a controlled set of lighting conditions. |
 | Front image correction | ![Partial] | integ5h | The corrected front profile matched all six noise coefficients in the ISO 615 DNG. Other sensitivities remain open. |
-| LED lighting | ![Worked earlier] | November | The rear torch worked. Exposure-synchronized flash remains unverified. |
+| LED lighting | ![Working] | review6 · v8p | The rear torch illuminated the recording for 4.57 seconds and switched off. Exposure-synchronized flash remains unverified. |
 | Camera control bus | ![Fault] | integ5h / review6 | A rear sensor read timed out and retried during the review6 RAM trial. Similar timeouts occurred on three of twelve recorded boots, including integ5h. |
 | Camera serial link | ![Working] | review6 | Both sensors streamed over CSI-2. The earlier preview restart fault involved the control bus. |
 | Stream routing | ![Worked earlier] | November | A hardware pixel path delivered NV12 in eight consecutive starts in November. This exercised one route. |

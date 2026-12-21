@@ -54,7 +54,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Live preview | 1 | Both previews returned after capture on v8p. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v8p switched from rear to front and back in the same session. |
-| Rear autofocus | 0.5 | v8g focused on a stationary subject in 1.83 s. No moving-subject result. |
+| Rear autofocus | 0.5 | v8p reported focus during torch-lit video. No sharpness measurement or moving-subject result. |
 | Tap focus | 0.5 | v8o applied the tap area and reset it during recording. Focus failed in dim light. Earlier v8n tests showed contrast focus but no phase estimate in 57 samples. |
 | Dual exposure controls | 0.5 | Both v8p front files recorded −⅔ EV. The app has one exposure control and no independent shadow slider. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
@@ -71,7 +71,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Top Shot | 0 | No ranked alternative moments to choose from. |
 | Panorama | 0 | No stitched sweep. |
 | Photo Sphere | 0 | No spherical capture or export. |
-| Flash photo | 0 | The torch lit on an earlier build. No exposure-synchronized photograph. |
+| Flash photo | 0 | The rear torch lit a 1080p video on review6. No exposure-synchronized photograph. |
 | Fused video stabilization | 0 | No synchronized optical and electronic correction test. |
 | Rear 4K30 | 0 | No 3840 × 2160 camera recording. |
 | Rear 1080p60 | 0 | No 60 fps camera file. |
@@ -161,6 +161,8 @@ The earlier v8k rear clip on 7.2.8 lasted **3.262 seconds**. It had 97 H.264 fra
 On v8m, changing exposure from −1 EV to +1 EV and back to Auto moved mean brightness from 78 to 163 to 102. The transition was visible in the recording. On v8n a tap moved the lens during a 1080p clip. Continuous focus on a moving subject is still untested.
 
 In a much darker scene on v8p, the same video settings produced mean brightness values of 3.50, 12.36 and 10.87. The clip failed the bright-scene check. +1 EV and Auto hit the same exposure target. The separate front still test passed at −⅔ EV.
+
+With the rear torch on, v8p passed the same brightness threshold on 21 December. After Auto settled, mean brightness measured **159 on Auto, 104 at −1 EV and 217 at +1 EV**. The camera reported focus. The brightest pixels reached 255 at +1 EV, so the test leaves highlight detail and sharpness open.
 
 A backlit moving subject would let us compare blown highlights, ghosting and missed focus in one scene. [More stock comparisons](STOCK.md#cameras)
 
