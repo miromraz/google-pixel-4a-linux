@@ -6,7 +6,7 @@
 
 On 21 December 2026 the Pixel booted **`7.4.0-sm7150-sunfish-review6`** as its default. The fallback is `7.2.8-sm7150-sunfish-integ5h`. The Pixel 4a 5G (bramble) is a different device.
 
-**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
+**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
 
 [How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
 
@@ -57,7 +57,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Rear burst · IMX363 | ![Working] | review6 · v8p | Four raw frames produced a 4032 × 3024 JPEG and a base-frame DNG. The app returned to preview. |
+| Rear burst · IMX363 | ![Working] | review6 · v8q | Two four-frame bursts each produced a 4032 × 3024 JPEG and a base-frame DNG. The earlier v8p app test also returned to preview. |
 | Front burst · IMX355 | ![Working] | review6 · v8p | Two attempts missed the exposure result on v8o. After the timing fix the app saved a 3280 × 2464 JPEG and DNG and returned to preview. |
 | Raw and processed pair | ![Working] | review6 · v8p | All four RAW frames per sensor matched their processed frames by sequence. The largest completion gap was 1.162 ms. |
 | Camera switching | ![Working] | review6 · v8p | The app switched from rear to front and back and resumed preview after each capture. |
@@ -77,8 +77,8 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Automatic hybrid focus | ![Partial] | review6 · v8p | The desk-facing video reported a lock. A torch-lit board remained blurry in two stills. Only the earlier v8g run confirmed both contrast and phase measurements in a 1.83-second acquisition. Tracking remains untested. |
-| Tap focus | ![Partial] | review6 · v8o and v8p | Focus failed in dim light on v8o. On v8p the metered request confirmed the 800 × 800 window on a torch-lit edge, but focus failed again. Earlier v8n contrast focus worked without phase estimates in 57 samples. |
+| Automatic hybrid focus | ![Partial] | review6 · v8q | Automatic contrast focus resolved wood grain in about four seconds after two blurry v8p photos. Only v8g confirmed both phase and contrast measurements. Tracking remains untested. |
+| Tap focus | ![Partial] | review6 · v8q | An 800 × 800 focus window on a torch-lit edge produced a sharp photo after reboot. The same window failed on v8p. The earlier dim-light failure remains open. |
 | Video focus | ![Partial] | review6 · v8o | Tap and double-tap changed and cleared the guide during a 156-frame recording. Lens movement was observed on integ5h with v8n. Subject tracking remains unverified. |
 | Optical stabilization | ![Partial] | 11 Dec | The controller responded. The test motion was outside the relevant frequency band. No trustworthy blur reduction measurement. |
 | Electronic stabilization | ![Unverified] | — | There is no stabilized and unstabilized video pair from the same motion test. |
@@ -104,7 +104,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | --- | --- | --- | --- |
 | Rear image correction | ![Partial] | integ5g / 5h | Automatic white balance and local tone processing ran. No comparison across a controlled set of lighting conditions. |
 | Front image correction | ![Partial] | integ5h | The corrected front profile matched all six noise coefficients in the ISO 615 DNG. Other sensitivities remain open. |
-| LED lighting | ![Working] | review6 · v8p | The torch lit a video and two 12 MP stills. It switched off after each capture. Exposure-synchronized flash remains unverified. |
+| LED lighting | ![Working] | review6 · v8p and v8q | The torch lit a video on v8p and 12 MP stills on both builds. It switched off after each capture. Exposure-synchronized flash remains unverified. |
 | Camera control bus | ![Fault] | integ5h / review6 | A rear sensor read timed out and retried during the review6 RAM trial. Similar timeouts occurred on three of twelve recorded boots, including integ5h. |
 | Camera serial link | ![Working] | review6 | Both sensors streamed over CSI-2. The earlier preview restart fault involved the control bus. |
 | Stream routing | ![Worked earlier] | November | A hardware pixel path delivered NV12 in eight consecutive starts in November. This exercised one route. |

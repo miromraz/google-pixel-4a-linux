@@ -11,8 +11,8 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 | Feature | Support&nbsp;on&nbsp;Linux | Results on 7.4 unless noted |
 | --- | --- | --- |
 | Boot, Wi-Fi and Phosh | ![Working] | review6 started Phosh on a normal boot. SSH worked over Wi-Fi and USB before and after suspend. |
-| Rear and front photos | ![Working] | v8p saved paired JPEG and DNG files at 12 MP rear and 8 MP front. |
-| Tap to focus | ![Partial] | Rear autofocus failed in the dark and on a torch-lit board despite applying the selected area. Double-tap cleared the selection. |
+| Rear and front photos | ![Working] | v8q saved sharp 12 MP rear photos under the torch. v8p saved 8 MP front photos. Both produced JPEG and DNG files. |
+| Tap to focus | ![Partial] | v8q focused on a selected edge under the torch. An earlier tap failed in the dark. |
 | Video | ![Working] | Both cameras recorded 1080p30. The rear microphone clip decoded with sound. Front audio and long recordings remain untested. |
 | Rear preview restart | ![Fault] | On 7.2.8 the control bus timed out when the app reopened the sensor. A 7.4 RAM boot retried a sensor read. |
 | Display startup | ![Fault] | Both 7.2.8 and 7.4 logged ten early memory translation faults. The display link stayed enabled despite separate [display timing errors](FEATURES.md#display-and-input). |
@@ -47,15 +47,15 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 
 | Stock function | Points | Linux result |
 | --- | ---: | --- |
-| Rear photo | 1 | v8p saved a 4032 × 3024 hardware-encoded JPEG. |
+| Rear photo | 1 | v8q saved a 4032 × 3024 hardware-encoded JPEG. |
 | Selfie | 1 | v8p saved a 3280 × 2464 JPEG after the metering fix. |
 | RAW + JPEG | 1 | On both sensors, v8p saved a four-frame JPEG and a single-frame DNG with matching ISO and exposure time. |
 | Self-timer | 1 | Both cameras counted down three seconds and returned to preview. |
 | Live preview | 1 | Both previews returned after capture on v8p. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v8p switched from rear to front and back in the same session. |
-| Rear autofocus | 0.5 | v8p reported a lock in desk-facing video but failed on a torch-lit board. Both stills were blurry. |
-| Tap focus | 0.5 | v8o applied the tap area and reset it during recording. Focus failed in dim light and with v8p targeting a torch-lit edge. Earlier v8n tests showed contrast focus but no phase estimate in 57 samples. |
+| Rear autofocus | 0.5 | v8q focused on a stationary board in about four seconds. Moving subjects and other distances remain untested. |
+| Tap focus | 0.5 | v8q focused on the selected edge in a still. The app applied and cleared taps on v8o, but focus failed in dim light. |
 | Dual exposure controls | 0.5 | Both v8p front files recorded −⅔ EV. The app has one exposure control and no independent shadow slider. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
 | Optical stabilization | 0.5 | The rear controller responded. The motion test couldn’t measure blur reduction. |
@@ -165,6 +165,8 @@ In a much darker scene on v8p, the same video settings produced mean brightness 
 On 21 December the rear camera faced the desk during the torch-lit video. Reflected light let v8p pass the brightness threshold. After Auto settled, mean brightness measured **159 on Auto, 104 at −1 EV and 217 at +1 EV**. The camera reported focus, but the lens faced the desktop. The brightest pixels reached 255 at +1 EV.
 
 With the phone flipped over, v8p saved two 4032 × 3024 JPEG and DNG pairs under continuous torch light. Both JPEGs showed a wooden board with a bright reflection near the center. Autofocus failed on the first shot and again with the focus area on the board’s edge. Neither photo resolved the grain clearly.
+
+On 21 December **v8q** became the default camera build on review6. It limits the lens scan to the measured travel range and checks a wider area for sharp edges in 12 MP stills. After reboot, automatic focus and a selected focus area both resolved the grain under the torch. Each took about four seconds. Across 79 lines of the JPEG, the median width of the transition from wood to background fell from 80 to 10 pixels on Auto and from 50 to 10 pixels with the edge selected. This comparison covers one stationary subject.
 
 A backlit moving subject would let us compare blown highlights, ghosting and missed focus in one scene. [More stock comparisons](STOCK.md#cameras)
 
