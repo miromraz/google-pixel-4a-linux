@@ -12,7 +12,7 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 | --- | --- | --- |
 | Boot, Wi-Fi and Phosh | ![Working] | review6 started Phosh on a normal boot. SSH worked over Wi-Fi and USB before and after suspend. |
 | Rear and front photos | ![Working] | v8p saved paired JPEG and DNG files at 12 MP rear and 8 MP front. |
-| Tap to focus | ![Partial] | The app applied the selected area, but rear autofocus failed in the dark scene. Double-tap cleared the selection. |
+| Tap to focus | ![Partial] | Rear autofocus failed in the dark and on a torch-lit board despite applying the selected area. Double-tap cleared the selection. |
 | Video | ![Working] | Both cameras recorded 1080p30. The rear microphone clip decoded with sound. Front audio and long recordings remain untested. |
 | Rear preview restart | ![Fault] | On 7.2.8 the control bus timed out when the app reopened the sensor. A 7.4 RAM boot retried a sensor read. |
 | Display startup | ![Fault] | Both 7.2.8 and 7.4 logged ten early memory translation faults. The display link stayed enabled despite separate [display timing errors](FEATURES.md#display-and-input). |
@@ -54,8 +54,8 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Live preview | 1 | Both previews returned after capture on v8p. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v8p switched from rear to front and back in the same session. |
-| Rear autofocus | 0.5 | v8p reported focus during torch-lit video. No sharpness measurement or moving-subject result. |
-| Tap focus | 0.5 | v8o applied the tap area and reset it during recording. Focus failed in dim light. Earlier v8n tests showed contrast focus but no phase estimate in 57 samples. |
+| Rear autofocus | 0.5 | v8p reported a lock in desk-facing video but failed on a torch-lit board. Both stills were blurry. |
+| Tap focus | 0.5 | v8o applied the tap area and reset it during recording. Focus failed in dim light and with v8p targeting a torch-lit edge. Earlier v8n tests showed contrast focus but no phase estimate in 57 samples. |
 | Dual exposure controls | 0.5 | Both v8p front files recorded −⅔ EV. The app has one exposure control and no independent shadow slider. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
 | Optical stabilization | 0.5 | The rear controller responded. The motion test couldn’t measure blur reduction. |
@@ -71,7 +71,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Top Shot | 0 | No ranked alternative moments to choose from. |
 | Panorama | 0 | No stitched sweep. |
 | Photo Sphere | 0 | No spherical capture or export. |
-| Flash photo | 0 | The rear torch lit a 1080p video on review6. No exposure-synchronized photograph. |
+| Flash photo | 0 | Continuous light worked for video and two 12 MP photos on review6. Exposure-synchronized flash remains untested. |
 | Fused video stabilization | 0 | No synchronized optical and electronic correction test. |
 | Rear 4K30 | 0 | No 3840 × 2160 camera recording. |
 | Rear 1080p60 | 0 | No 60 fps camera file. |
@@ -162,7 +162,9 @@ On v8m, changing exposure from −1 EV to +1 EV and back to Auto moved mean brig
 
 In a much darker scene on v8p, the same video settings produced mean brightness values of 3.50, 12.36 and 10.87. The clip failed the bright-scene check. +1 EV and Auto hit the same exposure target. The separate front still test passed at −⅔ EV.
 
-With the rear torch on, v8p passed the same brightness threshold on 21 December. After Auto settled, mean brightness measured **159 on Auto, 104 at −1 EV and 217 at +1 EV**. The camera reported focus. The brightest pixels reached 255 at +1 EV, so the test leaves highlight detail and sharpness open.
+On 21 December the rear camera faced the desk during the torch-lit video. Reflected light let v8p pass the brightness threshold. After Auto settled, mean brightness measured **159 on Auto, 104 at −1 EV and 217 at +1 EV**. The camera reported focus, but the lens faced the desktop. The brightest pixels reached 255 at +1 EV.
+
+With the phone flipped over, v8p saved two 4032 × 3024 JPEG and DNG pairs under continuous torch light. Both JPEGs showed a wooden board with a bright reflection near the center. Autofocus failed on the first shot and again with the focus area on the board’s edge. Neither photo resolved the grain clearly.
 
 A backlit moving subject would let us compare blown highlights, ghosting and missed focus in one scene. [More stock comparisons](STOCK.md#cameras)
 
