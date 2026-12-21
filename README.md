@@ -15,7 +15,7 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 | Tap to focus | ![Partial] | On 7.2.8, contrast focus worked. None of 57 preview samples had phase data in the tapped area. |
 | Rear video | ![Working] | One 1080p clip contained both H.264 video and microphone audio. Sync over longer clips is untested. |
 | Rear preview restart | ![Fault] | On 7.2.8 the control bus timed out when the app reopened the sensor. A 7.4 RAM boot retried a sensor read. |
-| Display startup | ![Fault] | Both 7.2.8 and 7.4 logged ten early memory translation faults. The display came up afterward. |
+| Display startup | ![Fault] | Both 7.2.8 and 7.4 logged ten early memory translation faults. The display link stayed enabled despite separate [display timing errors](FEATURES.md#display-and-input). |
 | Touch and graphics | ![Worked earlier] | Touch at login and Adreno 618 acceleration worked in November. |
 | Calls, SMS and LTE | ![Worked earlier] | November tests included a two-way earpiece call. The December tests ran without a SIM. Do not rely on emergency calls. |
 | Speaker and headphones | ![Worked earlier] | Both outputs played audio in November. |
@@ -158,6 +158,8 @@ On 7.4, all four 1080p clips decoded. The microphone clip had 95 video frames an
 The earlier v8k rear clip on 7.2.8 lasted **3.262 seconds**. It had 97 H.264 frames and 154 packets of 48 kHz mono AAC audio. Audio began 48 ms before the picture and ended 29 ms before it. That’s enough to verify both tracks, too short to judge drift or lip sync.
 
 On v8m, changing exposure from −1 EV to +1 EV and back to Auto moved mean brightness from 78 to 163 to 102. The transition was visible in the recording. On v8n a tap moved the lens during a 1080p clip. Continuous focus on a moving subject is still untested.
+
+In a much darker scene on v8p, the same video settings produced mean brightness values of 3.50, 12.36 and 10.87. The clip failed the bright-scene check. +1 EV and Auto hit the same exposure target. The separate front still test passed at −⅔ EV.
 
 A backlit moving subject would let us compare blown highlights, ghosting and missed focus in one scene. [More stock comparisons](STOCK.md#cameras)
 

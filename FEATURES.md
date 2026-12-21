@@ -35,7 +35,8 @@ On 21 December 2026 the Pixel booted **`7.4.0-sm7150-sunfish-review6`** as its d
 | Internal display | ![Worked earlier] | December | Earlier tests demonstrated output at 60 Hz. The review6 boot reported an enabled link without a visual check. |
 | Brightness | ![Worked earlier] | Earlier | Brightness control responded. No calibrated luminance measurement. |
 | Display processing | ![Worked earlier] | integ2 | The display pipeline worked on 12 December. Early memory faults are tracked separately below. |
-| DSI link | ![Partial] | October / review6 | DSI was enabled in the trial. A display-off hang occurred in October. Repeated blank and wake cycles remain open. |
+| DSI link | ![Partial] | October / review6 | DSI was enabled on the installed build. A display-off hang occurred in October. Repeated blank and wake cycles remain open. |
+| Display timing | ![Fault] | review6 | The display driver failed to find the encoder during vertical blanking and also logged a scanout lookup failure. The link stayed enabled. The first error also occurred on 7.2.8. |
 | Writeback | ![Worked earlier] | integ2 | Display output could be written back to memory. This does not establish an external display path. |
 | Rotation | ![Worked earlier] | integ2 | The rotator passed on the December default after earlier one-off kernel experiments. |
 | Adreno 618 | ![Worked earlier] | November | Mesa FD618 exposed OpenGL ES 3.2 and GPU scaling from 180 to 700 MHz. |
@@ -63,6 +64,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Front PNG | ![Worked earlier] | integ5g · v8i | The app switched sensors and saved an 8 MP front PNG. |
 | Self-timer and guides | ![Working] | review6 · v8p | The three-second timer ran with the grid visible on each camera. |
 | Exposure lock | ![Working] | review6 · v8p | The first 7.4 default missed a front metering result at −⅔ EV. After the fix the lock held and both files saved. |
+| Video exposure in dim light | ![Partial] | review6 · v8p | The bright-scene check failed in a dark scene. +1 EV and Auto reached the same exposure target. The front still test measured a different operation. |
 | White balance | ![Partial] | integ5c trial | 312 of 320 grid comparisons were within 0.01%. The later host check matched all 320. A host result cannot establish live color fidelity. |
 | Local tone processing | ![Partial] | integ5h · v8n | The rear camera produced a locally tone-mapped JPEG. No matched scene establishes shadow detail or highlight retention. |
 | Front noise model | ![Partial] | integ5h · v8o | All six noise coefficients in one 8 MP DNG matched the corrected profile at ISO 615. Other sensitivities and low-light motion remain ungraded. |
@@ -206,6 +208,7 @@ The 13 December integ3 runs below tested the earlier 7.2.8 default. The correcte
 | Inline encryption hardware | ![Detected] | integ3 | The controller advertised 32 key slots. No inline-encrypted transfer was exercised. |
 | NPU firmware | ![Trial only] | 12 Dec | The accelerator firmware reached the ready state and exchanged property requests. This test stopped short of executing a model. |
 | NPU inference | ![Unverified] | Linux | An Android reference workload ran under LineageOS. No verified Linux inference output or CPU fallback comparison. |
+| GPU and DSP inference | ![Working] | review6 · rpc8 | The GPU and both DSP workers completed a joint run without errors or retained buffer exports. This did not exercise the NPU. |
 | DSP session lifetime | ![Worked earlier] | integ5h | rpc7 completed 268 releases. With rpc8, 262 closes succeeded and the compute DSP acknowledged shutdown. Forced DSP shutdown and physical timeout recovery remain open. |
 | Resume with peripherals | ![Partial] | integ3 | Ten 120-second sleeps completed. The aggregate check failed on its Wi-Fi probe. This series cannot establish network recovery. |
 
