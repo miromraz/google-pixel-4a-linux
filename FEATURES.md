@@ -209,7 +209,7 @@ The 13 December integ3 runs below tested the earlier 7.2.8 default. The correcte
 | NPU firmware | ![Trial only] | 12 Dec | The accelerator firmware reached the ready state and exchanged property requests. This test stopped short of executing a model. |
 | NPU inference | ![Unverified] | Linux | An Android reference workload ran under LineageOS. No verified Linux inference output or CPU fallback comparison. |
 | GPU and DSP inference | ![Working] | review6 · rpc8 | The GPU and both DSP workers completed a joint run without errors or retained buffer exports. This did not exercise the NPU. |
-| DSP session lifetime | ![Working] | review6 · rpc8 | The installed client completed 64 closes. After an idle DSP restart and a separate suspend, inference matched the reference tokens with no buffer exports left. Recovery from a real timeout remains untested. |
+| DSP session lifetime | ![Working] | review6 · rpc8 | On 21 Dec 2026 the installed client completed 64 closes and the legacy client completed 128, including 64 immediate closes. Each release freed its heap and left no exported buffers. Inference matched reference tokens after an idle DSP restart and a separate suspend. The earlier RELEASE stall did not recur. Recovery from a real timeout remains untested. |
 | Resume with peripherals | ![Working] | review6 | Wi-Fi and USB SSH returned on the same boot after RTC wake. The modem and both DSPs were running. No long-duration test on this kernel. |
 
 ### Controllers and power
