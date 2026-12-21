@@ -10,10 +10,10 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 
 | Feature | Support&nbsp;on&nbsp;Linux | Results on 7.4 unless noted |
 | --- | --- | --- |
-| Boot, Wi-Fi and Phosh | ![Working] | The phone started review6 by default, connected to Wi-Fi and ran Phosh. |
+| Boot, Wi-Fi and Phosh | ![Working] | review6 started Phosh on a normal boot. SSH worked over Wi-Fi and USB before and after suspend. |
 | Rear and front photos | ![Working] | v8p saved paired JPEG and DNG files at 12 MP rear and 8 MP front. |
-| Tap to focus | ![Partial] | On 7.2.8, contrast focus worked. None of 57 preview samples had phase data in the tapped area. |
-| Rear video | ![Working] | One 1080p clip contained both H.264 video and microphone audio. Sync over longer clips is untested. |
+| Tap to focus | ![Partial] | The app applied the selected area, but rear autofocus failed in the dark scene. Double-tap cleared the selection. |
+| Video | ![Working] | Both cameras recorded 1080p30. The rear microphone clip decoded with sound. Front audio and long recordings remain untested. |
 | Rear preview restart | ![Fault] | On 7.2.8 the control bus timed out when the app reopened the sensor. A 7.4 RAM boot retried a sensor read. |
 | Display startup | ![Fault] | Both 7.2.8 and 7.4 logged ten early memory translation faults. The display link stayed enabled despite separate [display timing errors](FEATURES.md#display-and-input). |
 | Touch and graphics | ![Worked earlier] | Touch at login and Adreno 618 acceleration worked in November. |
@@ -23,11 +23,12 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 | GPS | ![Partial] | The receiver saw satellites but did not confirm a position. |
 | Charging | ![Partial] | Unreliable current readings prevented a sustained 9 V charging measurement. |
 | Fingerprint unlock | ![Unverified] | No recorded enrollment or unlock with a real finger. |
-| Suspend on 7.4 | ![Trial only] | Four 20-second sleeps across two RAM trials. USB and Wi-Fi returned. |
+| Suspend-to-idle | ![Working] | Two timed wakes passed on the installed kernel, including one with a live DSP session. Deep sleep remains unverified. |
+| GPU and DSP inference | ![Working] | Adreno 618 and two Hexagon workers ran inference together. The compute DSP also resumed a session after sleep. |
 
 ## Camera
 
-**About 37% of the stock camera checklist** (11 of 30 points). Both sensors take full-size photos. The app merges four frames into a JPEG and saves the original exposure as a DNG. Night Sight, Portrait and Super Res Zoom still have no Linux equivalent on this phone.
+**11/30 points (36.7% coverage).** Eight functions passed in full and six earned half credit. Image quality needs a separate comparison. Both sensors take full-size photos. The app merges four frames into a JPEG and saves the original exposure as a DNG. Night Sight, Portrait and Super Res Zoom still have no Linux equivalent on this phone.
 
 On 21 December the first 7.4 installation missed the front camera’s exposure result twice. Camera build **v8p** lets the matching measurement arrive one frame later. After a normal reboot the app saved a JPEG and DNG from each camera and returned to preview. The earlier **integ5g** and **integ5h** tests used Linux 7.2.8.
 
@@ -48,15 +49,15 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | --- | ---: | --- |
 | Rear photo | 1 | v8p saved a 4032 × 3024 hardware-encoded JPEG. |
 | Selfie | 1 | v8p saved a 3280 × 2464 JPEG after the metering fix. |
-| RAW + JPEG | 1 | Both cameras saved DNGs alongside the JPEGs. The earlier v8k tests also checked exposure and ISO. |
+| RAW + JPEG | 1 | On both sensors, v8p saved a four-frame JPEG and a single-frame DNG with matching ISO and exposure time. |
 | Self-timer | 1 | Both cameras counted down three seconds and returned to preview. |
-| Live preview | 1 | Both viewfinders ran. Restarting the rear sensor is a separate failure below. |
+| Live preview | 1 | Both previews returned after capture on v8p. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v8p switched from rear to front and back in the same session. |
 | Rear autofocus | 0.5 | v8g focused on a stationary subject in 1.83 s. No moving-subject result. |
-| Tap focus | 0.5 | The square moved and reset on v8n. Contrast worked, but all 57 samples in the new region lacked a phase estimate. |
-| Dual exposure controls | 0.5 | One ±2 EV control in thirds, with lock and Auto. No independent shadow slider. |
-| HDR+ | 0.5 | Four raw frames merged on the phone. No matched test of motion artifacts or retained highlights. |
+| Tap focus | 0.5 | v8o applied the tap area and reset it during recording. Focus failed in dim light. Earlier v8n tests showed contrast focus but no phase estimate in 57 samples. |
+| Dual exposure controls | 0.5 | Both v8p front files recorded −⅔ EV. The app has one exposure control and no independent shadow slider. |
+| HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
 | Optical stabilization | 0.5 | The rear controller responded. The motion test couldn’t measure blur reduction. |
 | Front 1080p30 | 1 | The 102-frame clip decoded at 1920 × 1080 over 3.40 seconds. Audio on the front camera is untested. |
 | Automatic white balance | 0.5 | Both sensors ran the algorithm. A changing-light comparison against stock is missing. |
@@ -77,7 +78,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Slow motion | 0 | No verified 1080p120 capture or slow-motion playback. |
 | Time lapse | 0 | No interval recording or accelerated export. |
 
-Eight full results and six partial results give **(8 + 6 × 0.5) / 30 ≈ 37%**. Counting only functions demonstrated in full on review6 gives **8/30, or about 27%**. These are selected capture functions. Gallery editing and Google Lens are outside the count.
+**8 full + 6 partial × 0.5 + 16 unverified or missing × 0 = 11/30 (36.7%).** Full passes alone account for **8/30 (26.7%)**. These are selected capture functions. Gallery editing and Google Lens are outside the count.
 
 ### App controls
 
@@ -91,20 +92,20 @@ The GTK app uses a patched libcamera stack. Reproducing these results requires m
 | Framing | Off, thirds or golden ratio | The grid appeared during both v8p countdowns. The guides stay out of the saved image. |
 | Timer | Off, 3 or 10 seconds, with a cancel action | Both 3-second runs passed. The 10-second option has no recorded device result. |
 | Exposure | Auto or compensation in one-third stops | v8p held −⅔ EV for the front burst and saved JPEG and DNG files after the first build missed the metering result. |
-| Focus area | Tap to focus, double-tap to reset | v8n moved the rear lens and cleared the overlay. The square marks the requested area even if focus hasn’t settled. |
+| Focus area | Tap to focus, double-tap to reset | On review6 the focus area moved and reset during video. The square shows the requested area even when focus fails. |
 | Recording | Silent or microphone, both at 1080p | The rear camera produced both kinds of clip. Only silent video is confirmed on the front. |
 
 The [launch app review](STOCK.md#cameras) found no manual ISO dial in Google Camera. The Linux test tools can set sensor gain directly. In one front-camera test, alternating analog and digital gain kept mean brightness between 66.3 and 66.9. The GTK exposure slider controls a different setting.
 
 ### How a photo is made
 
-On v8k the rear camera took four 9.715 ms exposures. The front used four 20.004 ms exposures. Linux combined the raw data into a JPEG and saved **one original frame** as the DNG. Open the DNG and you’re looking at the chosen exposure before the merge.
+On review6 with v8p, the rear camera took four 32.867 ms exposures at ISO 491. The front took four 33.201 ms exposures at ISO 615. Linux combined the raw data into a JPEG and saved **one original frame** as the DNG. Open the DNG and you’re looking at the chosen exposure before the merge.
 
 | Step | What ran | What still needs a comparison |
 | --- | --- | --- |
 | Metering | The app waits for exposure data from the same frame. This fixed a front capture that received 145 pairs but never got a usable exposure result in time. | Exposure settling at startup and after sudden lighting changes. |
 | Shutter and buffering | The host library keeps a ring of timestamped frames. The phone test collected a burst after metering. | Zero shutter lag requires a usable frame from before the press. No shutter-to-capture time measured. |
-| Frame selection | The burst processor chose frame 2 of 4 on the front and frame 1 of 4 on the rear in the v8k tests. | Gyroscope-assisted rejection of blur in real hand movement. |
+| Frame selection | In the v8p test, the rear DNG used the second of four frames and the front DNG used the fourth. | Gyroscope-assisted rejection of blur in real hand movement. |
 | Alignment | The processor estimates motion on successively finer image tiles. It shifts raw samples in even pixel steps to preserve the Bayer pattern. | Rotation, parallax and non-rigid movement such as a moving face. |
 | Merge and denoise | The software combines overlapping tiles in the frequency domain and suppresses noise. v8o merged four 30 ms front exposures at ISO 615. | A measured noise and detail comparison with a single exposure and stock HDR+. |
 | Color and detail | The software finish includes demosaicing, white balance, lens shading, a color matrix, luma and chroma denoising, dehazing and sharpening. | A color chart, a flat field and fine textures in matched light. |
@@ -153,7 +154,7 @@ These are comparisons with each filter switched off on Linux. We still need the 
 
 ### Video and sound
 
-On 7.4, all four 1080p clips decoded. The microphone clip had 95 video frames and 148 AAC packets. The decoder warned about a duplicate output timestamp, but the original video packet timestamps increased throughout all four clips.
+On review6 with v8o, all four 1080p clips decoded. The microphone clip had 95 video frames and 148 AAC packets. FFmpeg warned about a duplicate timestamp in its test output, but the original video packet timestamps increased throughout all four clips.
 
 The earlier v8k rear clip on 7.2.8 lasted **3.262 seconds**. It had 97 H.264 frames and 154 packets of 48 kHz mono AAC audio. Audio began 48 ms before the picture and ended 29 ms before it. That’s enough to verify both tracks, too short to judge drift or lip sync.
 
@@ -175,7 +176,7 @@ U-Boot loaded the boot manager and kernel from a temporary EFI disk. The matchin
 
 The default entry boots `7.4.0-sm7150-sunfish-review6` with updated camera, video and DSP modules. Keep `7.2.8-sm7150-sunfish-integ5h` as the fallback. The older integ5g entry is no longer on the EFI partition. Use the systemd-boot entry with its BengalOS options. Do not boot the bare EFI file. The kernel, module extensions and userspace must match. The links below cover only parts of that setup.
 
-The image, source manifest, checksums and firmware list are incomplete. The partition layout and rollback procedure still need testing. Keep a working boot entry and device-specific backups. Do not flash the raw U-Boot output or combine older distribution instructions with this development build.
+Only 18 MiB remained free on the test phone’s EFI partition. Check free space and preserve a verified fallback before any update. The public image, source manifest, checksums and firmware list are incomplete. The partition layout and rollback procedure still need testing. Keep a working boot entry and device-specific backups. Do not flash the raw U-Boot output or combine older distribution instructions with this development build.
 
 ## Source and upstream work
 

@@ -59,17 +59,17 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | --- | --- | --- | --- |
 | Rear burst · IMX363 | ![Working] | review6 · v8p | Four raw frames produced a 4032 × 3024 JPEG and a base-frame DNG. The app returned to preview. |
 | Front burst · IMX355 | ![Working] | review6 · v8p | Two attempts missed the exposure result on v8o. After the timing fix the app saved a 3280 × 2464 JPEG and DNG and returned to preview. |
-| Raw and processed pair | ![Working] | review6 · v8p | The app captured both sensors in turn. Earlier front tests on integ5g also checked manual gain timing. |
+| Raw and processed pair | ![Working] | review6 · v8p | All four RAW frames per sensor matched their processed frames by sequence. The largest completion gap was 1.162 ms. |
 | Camera switching | ![Working] | review6 · v8p | The app switched from rear to front and back and resumed preview after each capture. |
 | Front PNG | ![Worked earlier] | integ5g · v8i | The app switched sensors and saved an 8 MP front PNG. |
 | Self-timer and guides | ![Working] | review6 · v8p | The three-second timer ran with the grid visible on each camera. |
-| Exposure lock | ![Working] | review6 · v8p | The first 7.4 default missed a front metering result at −⅔ EV. After the fix the lock held and both files saved. |
+| Exposure lock | ![Working] | review6 · v8p | After the timing fix, the front JPEG and DNG both recorded −⅔ EV at ISO 615 and 30 ms. |
 | Video exposure in dim light | ![Partial] | review6 · v8p | The bright-scene check failed in a dark scene. +1 EV and Auto reached the same exposure target. The front still test measured a different operation. |
 | White balance | ![Partial] | integ5c trial | 312 of 320 grid comparisons were within 0.01%. The later host check matched all 320. A host result cannot establish live color fidelity. |
-| Local tone processing | ![Partial] | integ5h · v8n | The rear camera produced a locally tone-mapped JPEG. No matched scene establishes shadow detail or highlight retention. |
-| Front noise model | ![Partial] | integ5h · v8o | All six noise coefficients in one 8 MP DNG matched the corrected profile at ISO 615. Other sensitivities and low-light motion remain ungraded. |
+| Local tone processing | ![Partial] | review6 · v8o | Local tone processing ran on a 4032 × 3024 rear JPEG. No matched scene establishes shadow detail or highlight retention. |
+| Front noise model | ![Partial] | review6 · v8p trial | All six DNG noise coefficients matched the corrected profile at ISO 615 before the v8p reboot. Other sensitivities remain ungraded. |
 | Zero shutter lag | ![Unverified] | — | A host-side ring buffer exists. No measured capture from before the shutter press on the phone. |
-| Four-frame raw merge | ![Working] | review6 | Four raw exposures produced a full-size rear JPEG. [HDR processing](README.md#how-a-photo-is-made) |
+| Four-frame raw merge | ![Working] | review6 · v8p | Both cameras merged four frames and saved an original exposure as DNG. [HDR processing](README.md#how-a-photo-is-made) |
 | Night Sight | ![Unverified] | — | No matched handheld low-light sequence with motion-aware exposures. |
 
 ### Focus and stabilization
@@ -77,8 +77,8 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | Automatic hybrid focus | ![Worked earlier] | integ5g · v8g | A 2016 × 1512 run acquired focus in 1.83 seconds with contrast and phase measurements. Continuous tracking remains open. |
-| Tap focus | ![Partial] | integ5h · v8n | Contrast focus and reset worked. None of 57 tapped preview samples had phase estimates in the chosen region. |
-| Video focus | ![Partial] | integ5h · v8n | The lens moved in a 1080p recording. Smooth tracking of a moving subject remains open. |
+| Tap focus | ![Partial] | review6 · v8o | The metered request used the tapped region, but autofocus failed in dim light. Earlier v8n contrast focus worked without phase estimates in 57 samples. |
+| Video focus | ![Partial] | review6 · v8o | Tap and double-tap changed and cleared the guide during a 156-frame recording. Lens movement was observed on integ5h with v8n. Subject tracking remains unverified. |
 | Optical stabilization | ![Partial] | 11 Dec | The controller responded. The test motion was outside the relevant frequency band. No trustworthy blur reduction measurement. |
 | Electronic stabilization | ![Unverified] | — | There is no stabilized and unstabilized video pair from the same motion test. |
 | Face detector reports | ![Partial] | integ5g · v8f | All 60 reports were empty. No face-priority metering result. |
@@ -148,7 +148,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
 | Modem startup | ![Working] | review6 | The modem processor started alongside both DSPs. The 20 December comparison found no SIM on either kernel. |
-| Current SIM registration | ![Blocked] | No SIM | ModemManager reported the SIM missing on both 7.2.8 and 7.4 on 20 December. Current calls, SMS and data still need a SIM. |
+| Current SIM registration | ![Blocked] | review6 | ModemManager reported a missing SIM on 21 December. Calls, SMS and data still need a SIM test. |
 | LTE data | ![Worked earlier] | November | A mobile data connection worked on the earlier setup. No 7.4 SIM test. |
 | Voice calls | ![Worked earlier] | 7 Nov | Two-way earpiece call on 7 November. Speaker and headset routes remain open. Do not rely on emergency calling. |
 | SMS | ![Worked earlier] | November | Messaging worked on the earlier setup. No trial result for delivery after sleep. |
@@ -162,7 +162,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | NFC reader | ![Partial] | November | ST54J reader polling worked. Card emulation remains unverified. |
 | Card emulation | ![Unverified] | — | Reader polling alone cannot verify card emulation. |
 | NFC secure element | ![Unverified] | — | No separate secure-element transaction demonstrated. |
-| USB networking | ![Working] | review6 | USB networking came up on the installed build. It also returned after RTC wake during the earlier RAM trial. |
+| USB networking | ![Working] | review6 | SSH over USB returned after the installed kernel woke from suspend. |
 | USB host | ![Unverified] | — | OTG power, keyboard events and sustained mass-storage transfers remain unverified. |
 | USB-C roles | ![Unverified] | — | Both orientations and repeated data and power role changes need physical checks. |
 | DisplayPort | ![Unverified] | — | The earlier board configuration disabled display output. No external video signal demonstrated. |
@@ -184,10 +184,10 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Rail power monitor | ![Unverified] | — | No separate measurements for processor, accelerator and display rails. |
 | Battery protection | ![Fault] | October | October checks found false overvoltage reports. Current limiting and thermal protection on integ5h remain unverified. |
 | PMIC analog inputs | ![Worked earlier] | integ3 | Eight channels appeared. The sweep read die and battery thermistor temperatures. Alarm thresholds were outside this test. |
-| Suspend-to-idle | ![Trial only] | review5 / review6 | One 20-second RTC wake on the review6 RAM trial. Three 20-second cycles on review5 the previous day. USB and Wi-Fi returned. |
+| Suspend-to-idle | ![Working] | review6 | Two timed sleeps on the default kernel completed with no failed resumes. The second lasted 20.974 seconds with a live FastRPC session. |
 | Long idle periods | ![Worked earlier] | November | Earlier builds completed five-hour and eleven-hour shallow sleep tests. The long run used a pin-control change. |
 | Deep sleep | ![Unverified] | — | Earlier five- and eleven-hour shallow sleeps completed without proving full SoC power collapse. |
-| Real-time clock | ![Trial only] | review6 | The timed alarm woke Linux. Long-term drift remains unmeasured. |
+| RTC wake alarm | ![Working] | review6 | A 20-second alarm woke the installed system. Long-term drift remains unmeasured. |
 | Watchdog | ![Unverified] | — | The temporary boot’s 15-second panic setting does not establish watchdog recovery from a hard hang. |
 
 ## Compute and security
@@ -209,8 +209,8 @@ The 13 December integ3 runs below tested the earlier 7.2.8 default. The correcte
 | NPU firmware | ![Trial only] | 12 Dec | The accelerator firmware reached the ready state and exchanged property requests. This test stopped short of executing a model. |
 | NPU inference | ![Unverified] | Linux | An Android reference workload ran under LineageOS. No verified Linux inference output or CPU fallback comparison. |
 | GPU and DSP inference | ![Working] | review6 · rpc8 | The GPU and both DSP workers completed a joint run without errors or retained buffer exports. This did not exercise the NPU. |
-| DSP session lifetime | ![Worked earlier] | integ5h | rpc7 completed 268 releases. With rpc8, 262 closes succeeded and the compute DSP acknowledged shutdown. Forced DSP shutdown and physical timeout recovery remain open. |
-| Resume with peripherals | ![Partial] | integ3 | Ten 120-second sleeps completed. The aggregate check failed on its Wi-Fi probe. This series cannot establish network recovery. |
+| DSP session lifetime | ![Working] | review6 · rpc8 | The installed client completed 64 closes. After an idle DSP restart and a separate suspend, inference matched the reference tokens with no buffer exports left. Recovery from a real timeout remains untested. |
+| Resume with peripherals | ![Working] | review6 | Wi-Fi and USB SSH returned on the same boot after RTC wake. The modem and both DSPs were running. No long-duration test on this kernel. |
 
 ### Controllers and power
 
