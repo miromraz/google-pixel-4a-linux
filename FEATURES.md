@@ -236,7 +236,7 @@ The 13 December integ3 runs below tested the earlier 7.2.8 default. The correcte
 | Idle states | ![Worked earlier] | integ3 | CPU idle exercised on 13 December. Cluster power collapse remains a separate question. |
 | Performance counters | ![Worked earlier] | integ3 | CPU performance monitoring was exercised. Counter accuracy for every event remains open. |
 | Audio DSP | ![Working] | review6 | ADSP started. A rear video included microphone audio. No call test. |
-| Compute DSP | ![Working] | review6 | CDSP started with the rebuilt rpc8 driver. Earlier Hexagon v65 checks completed three of three FastRPC calls. |
+| Compute DSP | ![Working] | review6 | On 21 Dec 2026 rpc8 resumed a live FastRPC session after 20.974 s of s2idle and matched reference tokens after an idle CDSP restart. A separate [v3 DMA-BUF trial](https://patchwork.kernel.org/project/linux-arm-msm/patch/20261218-fastrpc-uaf-v3-1-9715b602b5fd@oss.qualcomm.com/) on review6 passed mapping after device close and final unmap. Recovery from a real RELEASE timeout remains unverified. |
 | Titan M | ![Unverified] | — | No demonstrated Linux StrongBox or Weaver service on this build. |
 | Trusted application | ![Partial] | November | The fingerprint application reloaded. Other trusted services have no general acceptance result. |
 | Hardware random source | ![Worked earlier] | integ3 | The hardware supplied a 1 MiB sample. All 65,536 blocks of 16 bytes were distinct. This is a functional observation only. |
