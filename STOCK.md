@@ -27,6 +27,7 @@ Linux exposes manual front sensor gain. Google’s app records 4K video and slow
 
 | Function | Stock reference | Linux evidence | Comparison |
 | --- | --- | --- | --- |
+| FastRPC audio heap | [Google’s SDMMAGPIE source](https://android.googlesource.com/kernel/msm/+/c6d66c401d23a399a453b64824bb74945e4708d3/arch/arm64/boot/dts/qcom/sdmmagpie.dtsi#575) and a live LineageOS tree specify a reusable 12 MiB pool. [Android starts a separate audio listener](https://android.googlesource.com/device/google/sunfish/+/refs/tags/android-13.0.0_r84/init.hardware.rc#539). | On 21 Dec 2026 review6 had root and sensor listeners active without this pool. | Configuration differs. No measured audio loss attributed to it. |
 | CPU limits | Vendor limits of 1804.8 and 2208 MHz for the two policies. | Both maxima reached under load on integ3. | **Matching maxima.** Thermal policy and sustained performance remain separate. |
 | GPU | Seven operating points from 180 to 700 MHz for this hardware bin. | Linux exposed the same seven and recorded 994 transitions in an earlier session. | **Matching table.** A generic 750 MHz figure would misstate the gap on this handset. |
 | UFS read | Earlier stock AndroBench reference of 502 MB/s. | A separate 4 GiB Linux read reached 481 MB/s on integ3. | **Inconclusive.** Different tools and workloads prevent a speed ranking. |
