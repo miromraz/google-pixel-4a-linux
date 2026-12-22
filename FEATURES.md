@@ -6,7 +6,7 @@
 
 On 21 December 2026 the Pixel booted **`7.4.0-sm7150-sunfish-review6`** as its default. The fallback is `7.2.8-sm7150-sunfish-integ5h`. The Pixel 4a 5G (bramble) is a different device.
 
-**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
+**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December and **v10** replaced it on 22 December, with new sensor, camera and image processor drivers. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
 
 [How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
 
@@ -60,7 +60,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Rear burst · IMX363 | ![Working] | review6 · v8q | Two four-frame bursts each produced a 4032 × 3024 JPEG and a base-frame DNG. The earlier v8p app test also returned to preview. |
 | Front burst · IMX355 | ![Working] | review6 · v8p | Two attempts missed the exposure result on v8o. After the timing fix the app saved a 3280 × 2464 JPEG and DNG and returned to preview. |
 | Raw and processed pair | ![Working] | review6 · v8p | All four RAW frames per sensor matched their processed frames by sequence. The largest completion gap was 1.162 ms. |
-| Camera switching | ![Working] | review6 · v8p | The app switched from rear to front and back and resumed preview after each capture. |
+| Camera switching | ![Working] | review6 · v10 | The app switched from rear to front and back and resumed preview after each capture. |
 | Front PNG | ![Worked earlier] | integ5g · v8i | The app switched sensors and saved an 8 MP front PNG. |
 | Self-timer and guides | ![Working] | review6 · v8p | The three-second timer ran with the grid visible on each camera. |
 | Exposure lock | ![Working] | review6 · v8p | After the timing fix, the front JPEG and DNG both recorded −⅔ EV at ISO 615 and 30 ms. |
@@ -71,7 +71,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Front noise model | ![Partial] | review6 · v8p trial | All six DNG noise coefficients matched the corrected profile at ISO 615 before the v8p reboot. Other sensitivities remain ungraded. |
 | Zero shutter lag | ![Unverified] | — | A host-side ring buffer exists. No measured capture from before the shutter press on the phone. |
 | Four-frame raw merge | ![Working] | review6 · v8p | Both cameras merged four frames and saved an original exposure as DNG. [HDR processing](README.md#how-a-photo-is-made) |
-| Night Sight | ![Unverified] | — | No matched handheld low-light sequence with motion-aware exposures. |
+| Night Sight | ![Partial] | review6 · v10 | Both cameras merged 15 frames in a dark room. A 251-second tripod run also saved a 12 MP photo. No handheld night scene, moving subject or sky tested. |
 
 ### Focus and stabilization
 
@@ -81,8 +81,8 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Tap focus | ![Partial] | review6 · v8q | An 800 × 800 focus window on a torch-lit edge produced a sharp photo after reboot. The same window failed on v8p. The earlier dim-light failure remains open. |
 | Video focus | ![Partial] | review6 · v8o | Tap and double-tap changed and cleared the guide during a 156-frame recording. Lens movement was observed on integ5h with v8n. Subject tracking remains unverified. |
 | Optical stabilization | ![Partial] | 11 Dec | The controller responded. The test motion was outside the relevant frequency band. No trustworthy blur reduction measurement. |
-| Electronic stabilization | ![Unverified] | — | There is no stabilized and unstabilized video pair from the same motion test. |
-| Face detector reports | ![Partial] | integ5g · v8f | All 60 reports were empty. No face-priority metering result. |
+| Electronic stabilization | ![Unverified] | review6 · v10 | A gyroscope-based stabilizer is installed and stays off without a calibration of this phone. There is no stabilized and unstabilized video pair from the same motion test. |
+| Face detector reports | ![Partial] | review6 · v10 | The hardware detector returned 60 empty reports on v8f. The app now finds faces in software and passes them to exposure and focus. No real face tested on the phone. |
 
 ### Processing and recording
 
@@ -95,7 +95,11 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | Front 1080p30 | ![Working] | review6 · v8o | The front clip decoded with 102 frames over 3.40 seconds. No front microphone result. |
 | Rear 1080p30 | ![Working] | review6 · v8o | A 5.20-second clip with tap focus and reset contained 156 frames. |
 | Rear video and mic | ![Working] | review6 · v8o | Both tracks decoded. The 1080p clip contained 95 H.264 frames and 148 AAC packets. Long-term sync remains unmeasured. |
-| High frame rate and 4K | ![Unverified] | — | No end-to-end 1080p60, 1080p120 or 4K30 camera recording confirmed. |
+| High frame rate and 4K | ![Working] | review6 · v10 | Rear clips decoded with no missing frames: 1080p60 with 272, 4K30 with 138, and 1080p120 saved as 451 slow-motion frames. About five seconds each, silent, in the dark. Bitrate with real motion, heat and long recordings remain untested.
+| Time lapse | ![Working] | review6 · v10 | A 12-second recording became an accelerated 1080p clip. Long runs are untested. |
+| Motion Photo and Top Shot | ![Working] | review6 · v10 | The JPEG carried a 2.2-second H.264 clip. The app offered five other moments and saved the chosen one. |
+| Portrait blur | ![Partial] | review6 · v10 | The installed tool blurred the background of a public 12 MP test portrait in 1.7 seconds. No live photo of a person. |
+| Zoom to 12 MP | ![Partial] | review6 · v10 | A 2× burst saved at 4032 × 3024. Detail against a plain crop is unmeasured on the phone |
 | Startup and restart | ![Fault] | integ5h / review6 | The control bus timed out on a rear preview restart. A separate register read retried on review6. Three of twelve recorded boots had a similar timeout. |
 
 ### Capture pipeline

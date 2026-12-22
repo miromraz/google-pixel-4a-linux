@@ -1,19 +1,19 @@
 # Google Pixel 4a on Linux
 
-On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both cameras save JPEG and DNG photos. Reopening the rear preview can time out. The Pixel 4a 5G (`bramble`) uses different hardware.
+On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both cameras save JPEG and DNG photos. The rear camera also records 4K30, 1080p60 and slow motion. Reopening the rear preview can time out. The Pixel 4a 5G (`bramble`) uses different hardware.
 
 **Linux 7.4 is the default.** The previous 7.2.8 kernel remains available in systemd-boot. There’s no public installer, and the published kernel sources don’t yet cover the running build.
 
-## Hardware support · 21 December 2026
+## Hardware support · 22 December 2026
 
 [All hardware tests](FEATURES.md) · [Camera](#camera) · [Stock checklist](#stock-camera-checklist) · [SM7150](FEATURES.md#compute-and-security) · [Stock Android](STOCK.md) · [Status key](FEATURES.md#stage-definitions)
 
 | Feature | Support&nbsp;on&nbsp;Linux | Results on 7.4 unless noted |
 | --- | --- | --- |
 | Boot, Wi-Fi and Phosh | ![Working] | review6 started Phosh on a normal boot. SSH worked over Wi-Fi and USB before and after suspend. |
-| Rear and front photos | ![Working] | v8q saved sharp 12 MP rear photos under the torch. v8p saved 8 MP front photos. Both produced JPEG and DNG files. |
+| Rear and front photos | ![Working] | v10 saved 12 MP rear and 8 MP front photos, a JPEG and DNG pair, night photos and a Motion Photo. |
 | Tap to focus | ![Partial] | v8q focused on a selected edge under the torch. An earlier tap failed in the dark. |
-| Video | ![Working] | Both cameras recorded 1080p30. The rear microphone clip decoded with sound. Front audio and long recordings remain untested. |
+| Video | ![Working] | v10 recorded silent clips at 4K30, 1080p60, 1080p30 and in slow motion with no lost frames. The rear microphone clip on v8o decoded with sound. Front audio and long recordings remain untested. |
 | Rear preview restart | ![Fault] | On 7.2.8 the control bus timed out when the app reopened the sensor. A 7.4 RAM boot retried a sensor read. |
 | Display startup | ![Fault] | Both 7.2.8 and 7.4 logged ten early memory translation faults. The display link stayed enabled despite separate [display timing errors](FEATURES.md#display-and-input). |
 | Touch and graphics | ![Worked earlier] | Touch at login and Adreno 618 acceleration worked in November. |
@@ -28,7 +28,9 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 
 ## Camera
 
-**11/30 points (36.7% coverage).** Eight functions passed in full and six earned half credit. Image quality needs a separate comparison. Both sensors take full-size photos. The app merges four frames into a JPEG and saves the original exposure as a DNG. Night Sight, Portrait and Super Res Zoom still have no Linux equivalent on this phone.
+**19/30 points (63.3% coverage).** Fourteen functions passed in full and ten earned half credit. Image quality needs a separate comparison. Both sensors take full-size photos. The app merges four frames into a JPEG and saves the original exposure as a DNG.
+
+On 22 December camera build **v10** became the default on review6, with new camera drivers. The installed app then went through its modes in a dark room: 19 checks passed, no video frame was missing and the kernel logged no camera error. Night photos, the tripod mode, Portrait and the 2× zoom run on the phone. They earn half credit until they are judged on real scenes. Flash, panorama, Photo Sphere and video stabilization are installed but unproven.
 
 On 21 December the first 7.4 installation missed the front camera’s exposure result twice. Camera build **v8p** lets the matching measurement arrive one frame later. After a normal reboot the app saved a JPEG and DNG from each camera and returned to preview. The earlier **integ5g** and **integ5h** tests used Linux 7.2.8.
 
@@ -47,38 +49,38 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 
 | Stock function | Points | Linux result |
 | --- | ---: | --- |
-| Rear photo | 1 | v8q saved a 4032 × 3024 hardware-encoded JPEG. |
-| Selfie | 1 | v8p saved a 3280 × 2464 JPEG after the metering fix. |
-| RAW + JPEG | 1 | On both sensors, v8p saved a four-frame JPEG and a single-frame DNG with matching ISO and exposure time. |
+| Rear photo | 1 | v10 saved a 4032 × 3024 hardware-encoded JPEG. |
+| Selfie | 1 | v10 saved a 3280 × 2464 JPEG. |
+| RAW + JPEG | 1 | v10 saved a rear pair. On both sensors, v8p saved a four-frame JPEG and a single-frame DNG with matching ISO and exposure time. |
 | Self-timer | 1 | Both cameras counted down three seconds and returned to preview. |
-| Live preview | 1 | Both previews returned after capture on v8p. The earlier intermittent rear restart timeout remains open. |
+| Live preview | 1 | v10 drew 28.5 fps on the rear camera and returned to preview after every capture. In the dark the front view slows to 18 fps for a longer exposure. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
-| Switch cameras | 1 | v8p switched from rear to front and back in the same session. |
+| Switch cameras | 1 | v10 switched from rear to front and back in the same session. |
 | Rear autofocus | 0.5 | v8q focused on a stationary board in about four seconds. Moving subjects and other distances remain untested. |
 | Tap focus | 0.5 | v8q focused on the selected edge in a still. The app applied and cleared taps on v8o, but focus failed in dim light. |
-| Dual exposure controls | 0.5 | Both v8p front files recorded −⅔ EV. The app has one exposure control and no independent shadow slider. |
+| Dual exposure controls | 0.5 | v10 has separate brightness and shadow sliders. A photo saved with shadows at +2 EV. Their effect on a lit scene hasn’t been measured. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
 | Optical stabilization | 0.5 | The rear controller responded. The motion test couldn’t measure blur reduction. |
-| Front 1080p30 | 1 | The 102-frame clip decoded at 1920 × 1080 over 3.40 seconds. Audio on the front camera is untested. |
+| Front 1080p30 | 1 | The v10 clip had 155 frames, none missing. Audio on the front camera is untested. |
 | Automatic white balance | 0.5 | Both sensors ran the algorithm. A changing-light comparison against stock is missing. |
-| Live HDR+ preview | 0 | A processed preview exists. No test shows how closely it predicts the final merged photo. |
-| Night Sight | 0 | No handheld night capture with motion-aware exposure selection. |
-| Astrophotography | 0 | No tripod sequence, star alignment or long-exposure output. |
-| Super Res Zoom | 0 | Cropping works. No subpixel reconstruction from a burst. |
-| Portrait mode | 0 | No subject mask, depth estimate or blurred-background photo. |
-| Face-priority metering | 0 | The hardware returned 60 empty reports. No face changed exposure or white balance. |
-| Motion Photos | 0 | No short video packaged with a still. |
-| Top Shot | 0 | No ranked alternative moments to choose from. |
-| Panorama | 0 | No stitched sweep. |
-| Photo Sphere | 0 | No spherical capture or export. |
-| Flash photo | 0 | Continuous light worked for video and two 12 MP photos on review6. Exposure-synchronized flash remains untested. |
-| Fused video stabilization | 0 | No synchronized optical and electronic correction test. |
-| Rear 4K30 | 0 | No 3840 × 2160 camera recording. |
-| Rear 1080p60 | 0 | No 60 fps camera file. |
-| Slow motion | 0 | No verified 1080p120 capture or slow-motion playback. |
-| Time lapse | 0 | No interval recording or accelerated export. |
+| Live HDR+ preview | 0 | The preview now runs on the GPU with the shadow setting applied. Its HDR+ look is switched off. No test shows how closely it predicts the merged photo. |
+| Night Sight | 0.5 | v10 merged 15 frames per camera in a dark room, about 20 seconds from press to preview on the rear. No handheld photo of a real night scene yet. |
+| Astrophotography | 0.5 | The tripod mode ran for 251 seconds and saved a 12 MP photo. No sky or star alignment tested on the phone. |
+| Super Res Zoom | 0.5 | v10 saved a 12 MP photo at 2×, rebuilt from a burst. Its gain in detail over a plain crop hasn’t been measured on a real scene. |
+| Portrait mode | 0.5 | On the phone, the installed tool blurred the background of a public test portrait in 1.7 seconds. No person has been photographed with it. |
+| Face-priority metering | 0 | v10 sends detected faces to exposure and focus. No real face has been in front of the camera, so no effect is shown. |
+| Motion Photos | 1 | v10 saved a JPEG with a 2.2-second clip inside. |
+| Top Shot | 1 | v10 offered five ranked moments and saved the one picked, at 756 × 1008. |
+| Panorama | 0 | A stitching tool with sweep guidance is installed. No sweep with the phone yet. |
+| Photo Sphere | 0 | A guided capture is installed. No sphere captured yet. |
+| Flash photo | 0 | The app can fire the flash with the exposure. Not yet tried with light. Continuous light worked for video and two 12 MP photos. |
+| Fused video stabilization | 0 | A gyroscope-based stabilizer is installed but stays off until this phone is calibrated. |
+| Rear 4K30 | 1 | v10 saved a 3840 × 2160 clip of 138 frames, none missing. |
+| Rear 1080p60 | 1 | v10 saved 272 frames, none missing. |
+| Slow motion | 1 | v10 recorded 1080p from a 120 fps sensor mode and saved it at quarter speed: 451 frames, none missing. |
+| Time lapse | 1 | v10 saved an accelerated 1080p clip from a 12-second recording. |
 
-**8 full + 6 partial × 0.5 + 16 unverified or missing × 0 = 11/30 (36.7%).** Full passes alone account for **8/30 (26.7%)**. These are selected capture functions. Gallery editing and Google Lens are outside the count.
+**14 full + 10 partial × 0.5 + 6 unverified or missing × 0 = 19/30 (63.3%).** Full passes alone account for **14/30 (46.7%)**. The clips were 5 to 12 seconds long, silent and recorded in the dark. These are selected capture functions. Gallery editing and Google Lens are outside the count.
 
 ### App controls
 
@@ -88,12 +90,12 @@ The GTK app uses a patched libcamera stack. Reproducing these results requires m
 | --- | --- | --- |
 | Photo | Burst JPEG, or JPEG plus a raw DNG | Both sensors saved pairs on v8p. |
 | Quick capture | 3 MP rear or 8 MP front PNG | v8i saved a rotated 3264 × 2448 front PNG from the processed stream. |
-| Camera selector | Rear or front | Switching returns to photo mode. v8p switched both ways in one session. |
+| Camera selector | Rear or front | Switching returns to photo mode. v10 switched both ways in one session. |
 | Framing | Off, thirds or golden ratio | The grid appeared during both v8p countdowns. The guides stay out of the saved image. |
 | Timer | Off, 3 or 10 seconds, with a cancel action | Both 3-second runs passed. The 10-second option has no recorded device result. |
 | Exposure | Auto or compensation in one-third stops | v8p held −⅔ EV for the front burst and saved JPEG and DNG files after the first build missed the metering result. |
 | Focus area | Tap to focus, double-tap to reset | On review6 the focus area moved and reset during video. The square shows the requested area even when focus fails. |
-| Recording | Silent or microphone, both at 1080p | The rear camera produced both kinds of clip. Only silent video is confirmed on the front. |
+| Recording | Silent or microphone. 1080p30, plus 1080p60, 4K30, slow motion and time lapse on the rear camera | v10 saved every silent kind. Microphone clips were last recorded on v8o, rear only. |
 
 The [launch app review](STOCK.md#cameras) found no manual ISO dial in Google Camera. The Linux test tools can set sensor gain directly. In one front-camera test, alternating analog and digital gain kept mean brightness between 66.3 and 66.9. The GTK exposure slider controls a different setting.
 
