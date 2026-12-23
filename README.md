@@ -81,7 +81,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Face-priority metering | 0 | v10 sends detected faces to exposure and focus. No real face has been in front of the camera, so no effect is shown. |
 | Motion Photos | 1 | v10 saved a JPEG with a 2.2-second clip inside. |
 | Top Shot | 1 | v10 offered five ranked moments and saved the one picked, at 756 × 1008. |
-| Panorama | 0 | A stitching tool with sweep guidance is installed. No sweep with the phone yet. |
+| Panorama | 0 | A hands-on sweep on v10 failed. The mode was rebuilt after the stock app in v11 and has not been tried by hand since. |
 | Photo Sphere | 0 | A guided capture is installed. No sphere captured yet. |
 | Flash photo | 1 | In a dark room v16 saved two sharp, evenly lit 4032 × 3024 photos of a wooden shelf in matching colour, 8 seconds after the press. It was ready for the next one after about 2 seconds. With the phone lying flat after a cold start the stabilizer’s lens can swing and soften the picture. No photo of a person and no comparison with stock. |
 | Fused video stabilization | 0 | A gyroscope-based stabilizer is installed but stays off until this phone is calibrated. |

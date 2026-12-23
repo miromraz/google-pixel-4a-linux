@@ -6,7 +6,7 @@
 
 On 21 December 2026 the Pixel booted **`7.4.0-sm7150-sunfish-review6`** as its default. The fallback is `7.2.8-sm7150-sunfish-integ5h`. The Pixel 4a 5G (bramble) is a different device.
 
-**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. **v10** replaced it on 22 December with new sensor, camera and image processor drivers, followed the same day by v11 and v12b. v14, v16 and **v17** came on 23 December; v17 is installed now. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
+**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. **v10** replaced it on 22 December with new sensor, camera and image processor drivers, followed the same day by v11 and v12b. v14 to **v19** came on 23 December; v19 is installed now. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
 
 [How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
 
@@ -69,19 +69,19 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | White balance | ![Partial] | integ5c trial | 312 of 320 grid comparisons were within 0.01%. The later host check matched all 320. A host result cannot establish live color fidelity. |
 | Local tone processing | ![Partial] | review6 · v8o | Local tone processing ran on a 4032 × 3024 rear JPEG. No matched scene establishes shadow detail or highlight retention. |
 | Front noise model | ![Partial] | review6 · v8p trial | All six DNG noise coefficients matched the corrected profile at ISO 615 before the v8p reboot. Other sensitivities remain ungraded. |
-| Zero shutter lag | ![Unverified] | — | A host-side ring buffer exists. No measured capture from before the shutter press on the phone. |
+| Zero shutter lag | ![Working] | review6 · v19 | The running viewfinder keeps raw frames. A photo merges frames from before the press, and the next one was possible after 0.4 seconds. Lying still only, no moving subject yet. |
 | Four-frame raw merge | ![Working] | review6 · v8p | Both cameras merged four frames and saved an original exposure as DNG. [HDR processing](README.md#how-a-photo-is-made) |
-| Night Sight | ![Partial] | review6 · v10 | Both cameras merged 15 frames in a dark room. A 251-second tripod run also saved a 12 MP photo. No handheld night scene, moving subject or sky tested. |
+| Night Sight | ![Partial] | review6 · v19 | Both cameras merged 15 frames. The rear photo was saved after 17 seconds and the preview was back after 7. A 251-second tripod run on v10 also saved a 12 MP photo. The rebuilt mode has not been outside yet. |
 
 ### Focus and stabilization
 
 | Feature | Support&nbsp;on&nbsp;Linux | Build or test | Result and limits |
 | --- | --- | --- | --- |
-| Automatic hybrid focus | ![Partial] | review6 · v8q | Automatic contrast focus resolved wood grain in about four seconds after two blurry v8p photos. Only v8g confirmed both phase and contrast measurements. Tracking remains untested. |
-| Tap focus | ![Partial] | review6 · v8q | An 800 × 800 focus window on a torch-lit edge produced a sharp photo after reboot. The same window failed on v8p. The earlier dim-light failure remains open. |
-| Video focus | ![Partial] | review6 · v8o | Tap and double-tap changed and cleared the guide during a 156-frame recording. Lens movement was observed on integ5h with v8n. Subject tracking remains unverified. |
+| Automatic hybrid focus | ![Partial] | review6 · v19 | Contrast and phase focus follow the stock method, with the gyroscope since v18. All rear photos in room light were sharp. In dim light, about 60 ms at gain 40, most ordinary photos ended at the near limit. Moving subjects remain untested. |
+| Tap focus | ![Partial] | review6 · v19 | A hands-on test of v10 focused where the picture was tapped. Since v17 the measured spot is right in every video and photo mode. A plain surface in dim light still fails. |
+| Video focus | ![Partial] | review6 · v16 to v18 | Under the LED the lens reached the sharpest point in 10 of 10 starts at 1080p60 and 8 of 10 at 1080p30. In dim light 1080p60 and 4K30 ended at or close to the near limit. Subject tracking remains unverified. |
 | Optical stabilization | ![Partial] | 11 Dec | The controller responded. The test motion was outside the relevant frequency band. No trustworthy blur reduction measurement. |
-| Electronic stabilization | ![Unverified] | review6 · v10 | A gyroscope-based stabilizer is installed and stays off without a calibration of this phone. There is no stabilized and unstabilized video pair from the same motion test. |
+| Electronic stabilization | ![Unverified] | review6 · v19 | A gyroscope-based stabilizer is installed and stays off without a calibration of this phone. There is no stabilized and unstabilized video pair from the same motion test. |
 | Face detector reports | ![Partial] | review6 · v10 | The hardware detector returned 60 empty reports on v8f. The app now finds faces in software and passes them to exposure and focus. No real face tested on the phone. |
 
 ### Processing and recording
