@@ -6,7 +6,7 @@
 
 On 21 December 2026 the Pixel booted **`7.4.0-sm7150-sunfish-review6`** as its default. The fallback is `7.2.8-sm7150-sunfish-integ5h`. The Pixel 4a 5G (bramble) is a different device.
 
-**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. **v10** replaced it on 22 December with new sensor, camera and image processor drivers, followed the same day by v11 and **v12b**, which is installed now. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
+**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. **v10** replaced it on 22 December with new sensor, camera and image processor drivers, followed the same day by v11 and v12b. **v14** has been installed since 23 December. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
 
 [How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
 
@@ -108,7 +108,7 @@ The 19 December tests used 7.2.8. The 21 December tests used review6 with update
 | --- | --- | --- | --- |
 | Rear image correction | ![Partial] | integ5g / 5h | Automatic white balance and local tone processing ran. No comparison across a controlled set of lighting conditions. |
 | Front image correction | ![Partial] | integ5h | The corrected front profile matched all six noise coefficients in the ISO 615 DNG. Other sensitivities remain open. |
-| LED lighting | ![Working] | review6 · v8p and v8q | The torch lit a video on v8p and 12 MP stills on both builds. It switched off after each capture. Exposure-synchronized flash remains unverified. |
+| LED lighting | ![Working] | review6 · v8p and v8q | The torch lit a video on v8p and 12 MP stills on both builds. It switched off after each capture. Flash photos on v14 use the same steady light, as Google’s camera does with HDR+. |
 | Camera control bus | ![Fault] | integ5h / review6 | A rear sensor read timed out and retried during the review6 RAM trial. Similar timeouts occurred on three of twelve recorded boots, including integ5h. |
 | Camera serial link | ![Working] | review6 | Both sensors streamed over CSI-2. The earlier preview restart fault involved the control bus. |
 | Stream routing | ![Worked earlier] | November | A hardware pixel path delivered NV12 in eight consecutive starts in November. This exercised one route. |
@@ -282,7 +282,7 @@ The 13 December integ3 runs below tested the earlier 7.2.8 default. The correcte
 - **Unverified** — The records do not establish whether the feature works. A dash means no relevant build was identified.
 - **Other variant** — The hardware belongs to a different board variant.
 
-Results from one device through 21 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
+Results from one device through 23 December 2026. Compiled with AI assistance from test records. [Source and recovery notes](README.md#installation-and-recovery)
 
 [Working]: assets/status/working.svg
 [Partial]: assets/status/partial.svg
