@@ -38,6 +38,10 @@ v16 followed the same day. Phase detection reads the binned video modes as the s
 
 **v17** is installed since the late morning of 23 December. The viewfinder shows the tone of the merged photo and follows both sliders. Under the LED its mean brightness differed from the photo by 3.4 of 255, against 32 before. Focus in dim rooms gained two missing parts of the stock method. In light that weak that the sensor sees mostly noise it still runs to the near end, and so does the stock code on the same recordings. 46 checks passed; the photos taken in room light were sharp.
 
+**v19** is installed since the afternoon of 23 December. Autofocus now reads the gyroscope as the stock camera does: a turn ends the hold, and the search waits until the phone is still. A tap on the front camera and in Night Sight ends by the stock app’s rules. The viewfinder no longer stops for a moment while a photo is computed: old app 8 of 56 presses with lost frames, new app 0 of 58, with the kernel’s huge page collector sped up to provoke it. 46 checks passed without a lost video frame, and the rear photos in room light were sharp. The gyroscope rules were tested with recorded and played-back movement, not in a hand.
+
+One weakness remains in dim light. The app runs the sensor at full size, as stock does. At about 60 ms and gain 40 on a plain wooden shelf, most photos ended at the near limit and out of focus. Flash and Night Sight photos of the same scene were sharp. The stock focus code fails in the same way on a model of this scene. A phone with stock Android hasn’t been measured.
+
 On 21 December the first 7.4 installation missed the front camera’s exposure result twice. Camera build **v8p** lets the matching measurement arrive one frame later. After a normal reboot the app saved a JPEG and DNG from each camera and returned to preview. The earlier **integ5g** and **integ5h** tests used Linux 7.2.8.
 
 [Stock modes](#stock-camera-checklist) · [App controls](#app-controls) · [HDR and RAW](#how-a-photo-is-made) · [Hardware processing](#hardware-processing) · [Video](#video-and-sound) · [Test history](FEATURES.md#photography)
@@ -62,14 +66,14 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Live preview | 1 | v10 drew 28.5 fps on the rear camera and returned to preview after every capture. In the dark the front view slows to 18 fps for a longer exposure. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v10 switched from rear to front and back in the same session. |
-| Rear autofocus | 0.5 | v16 found the sharpest point of a still scene in 10 of 10 starts in the photo view and at 1080p60, 8 of 10 at 1080p30. In a dim room v17 came near it in 20 of 20; in near darkness it fails. Moving subjects and other distances remain untested. |
+| Rear autofocus | 0.5 | v16 found the sharpest point of a still scene in 10 of 10 starts in the photo view and at 1080p60, 8 of 10 at 1080p30. In dim light the photo view often ends at the near limit; an earlier 20 of 20 was measured in a smaller sensor mode. Moving subjects and other distances remain untested. |
 | Tap focus | 1 | In a hands-on test of v10 the camera focused where the picture was tapped. v12b applied a tap and returned to continuous focus by itself. Focus in dim light remains weak. |
 | Dual exposure controls | 1 | Brightness and shadow sliders act in the viewfinder and in the photo. In room light shadows at +2 EV raised the mean brightness of a v17 photo from 105 to 148. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
 | Optical stabilization | 0.5 | The rear controller responded. The motion test couldn’t measure blur reduction. |
 | Front 1080p30 | 1 | The v10 clip had 155 frames, none missing. Audio on the front camera is untested. |
 | Automatic white balance | 0.5 | Both sensors ran the algorithm. A changing-light comparison against stock is missing. |
-| Live HDR+ preview | 0.5 | v17 draws the merged photo’s tone at 30 fps. Under the LED the view was within 3.4 of 255 of the photo. A scene with strong contrast hasn’t been compared. |
+| Live HDR+ preview | 0.5 | v17 draws the merged photo’s tone at 30 fps. Under the LED the view was within 3.4 of 255 of the photo. In daylight with strong contrast the rear view differed by 1.7 to 3.8. The front camera hasn’t been compared. |
 | Night Sight | 0.5 | v12b returned to preview 7 seconds after the press and saved the rear photo after 17. A handheld street photo on v11 was not good enough; v12b rebuilt the mode and has not been outside yet. |
 | Astrophotography | 0.5 | The tripod mode ran for 251 seconds and saved a 12 MP photo. No sky or star alignment tested on the phone. |
 | Super Res Zoom | 0.5 | v10 saved a 12 MP photo at 2×, rebuilt from a burst. Its gain in detail over a plain crop hasn’t been measured on a real scene. |
