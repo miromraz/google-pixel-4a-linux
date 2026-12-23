@@ -28,13 +28,15 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 
 ## Camera
 
-**20.5/30 points (68% coverage).** Sixteen functions passed in full and nine earned half credit. Image quality needs a separate comparison. Both sensors take full-size photos. The app merges a burst into a JPEG (seven frames in dim light) and saves the original exposure as a DNG.
+**21.5/30 points (72% coverage).** Seventeen functions passed in full and nine earned half credit. Image quality needs a separate comparison. Both sensors take full-size photos. The app merges a burst into a JPEG (seven frames in dim light) and saves the original exposure as a DNG.
 
 On 22 December camera build **v12b** became the default on review6. It replaces v10 and v11 and keeps their camera drivers. The installed app then went through its photo and video modes in a dark room: 26 checks passed, no video frame was missing and the image processor reported no failed frame. The first v12 build could not save a rear photo in complete darkness; v12b fixes that. Exposure, noise reduction and Night Sight now follow the stock camera’s own rules. Night photos, the tripod mode, Portrait and the 2× zoom run on the phone. They earn half credit until they are judged on real scenes. Panorama, Photo Sphere and video stabilization are installed but unproven.
 
 On 23 December build v14 became the default. A normal rear photo now uses frames taken before the press: the app was ready for the next one after 0.4 seconds and saved the file after 6. Flash photos use steady LED light and a merged burst, following the method found in Google’s camera. In a dark room 41 checks passed with no missing video frame and no failed image processor frame. Only the flash photo had light, so this run says nothing about picture quality in daylight.
 
-**v16** followed the same day and is installed now. Phase detection reads the binned video modes as the stock camera does, so on a still scene 1080p60 focus reached the sharpest point in 10 of 10 starts instead of none, and 1080p30 in 8 of 10. Google’s colour shading correction, which had never been switched on, now runs for every frame. The image processor driver keeps one command buffer per recording: nine one-minute recordings at 1080p30, 1080p60 and 4K30 lost no frame. 46 checks passed on the phone. One host test for time lapse length fails now and then.
+v16 followed the same day. Phase detection reads the binned video modes as the stock camera does, so on a still scene 1080p60 focus reached the sharpest point in 10 of 10 starts instead of none, and 1080p30 in 8 of 10. Google’s colour shading correction, which had never been switched on, now runs for every frame. The image processor driver keeps one command buffer per recording: nine one-minute recordings at 1080p30, 1080p60 and 4K30 lost no frame. 46 checks passed on the phone. One host test for time lapse length failed now and then; v17 fixes the cause.
+
+**v17** is installed since the late morning of 23 December. The viewfinder shows the tone of the merged photo and follows both sliders. Under the LED its mean brightness differed from the photo by 3.4 of 255, against 32 before. Focus in dim rooms gained two missing parts of the stock method. In light that weak that the sensor sees mostly noise it still runs to the near end, and so does the stock code on the same recordings. 46 checks passed; the photos taken in room light were sharp.
 
 On 21 December the first 7.4 installation missed the front camera’s exposure result twice. Camera build **v8p** lets the matching measurement arrive one frame later. After a normal reboot the app saved a JPEG and DNG from each camera and returned to preview. The earlier **integ5g** and **integ5h** tests used Linux 7.2.8.
 
@@ -60,14 +62,14 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Live preview | 1 | v10 drew 28.5 fps on the rear camera and returned to preview after every capture. In the dark the front view slows to 18 fps for a longer exposure. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v10 switched from rear to front and back in the same session. |
-| Rear autofocus | 0.5 | v16 found the sharpest point of a still scene in 10 of 10 starts in the photo view and at 1080p60, 8 of 10 at 1080p30. Moving subjects and other distances remain untested. |
+| Rear autofocus | 0.5 | v16 found the sharpest point of a still scene in 10 of 10 starts in the photo view and at 1080p60, 8 of 10 at 1080p30. In a dim room v17 came near it in 20 of 20; in near darkness it fails. Moving subjects and other distances remain untested. |
 | Tap focus | 1 | In a hands-on test of v10 the camera focused where the picture was tapped. v12b applied a tap and returned to continuous focus by itself. Focus in dim light remains weak. |
-| Dual exposure controls | 0.5 | v10 has separate brightness and shadow sliders. A photo saved with shadows at +2 EV. Their effect on a lit scene hasn’t been measured. |
+| Dual exposure controls | 1 | Brightness and shadow sliders act in the viewfinder and in the photo. In room light shadows at +2 EV raised the mean brightness of a v17 photo from 105 to 148. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
 | Optical stabilization | 0.5 | The rear controller responded. The motion test couldn’t measure blur reduction. |
 | Front 1080p30 | 1 | The v10 clip had 155 frames, none missing. Audio on the front camera is untested. |
 | Automatic white balance | 0.5 | Both sensors ran the algorithm. A changing-light comparison against stock is missing. |
-| Live HDR+ preview | 0 | The preview now runs on the GPU with the shadow setting applied. Its HDR+ look is switched off. No test shows how closely it predicts the merged photo. |
+| Live HDR+ preview | 0.5 | v17 draws the merged photo’s tone at 30 fps. Under the LED the view was within 3.4 of 255 of the photo. A scene with strong contrast hasn’t been compared. |
 | Night Sight | 0.5 | v12b returned to preview 7 seconds after the press and saved the rear photo after 17. A handheld street photo on v11 was not good enough; v12b rebuilt the mode and has not been outside yet. |
 | Astrophotography | 0.5 | The tripod mode ran for 251 seconds and saved a 12 MP photo. No sky or star alignment tested on the phone. |
 | Super Res Zoom | 0.5 | v10 saved a 12 MP photo at 2×, rebuilt from a burst. Its gain in detail over a plain crop hasn’t been measured on a real scene. |
@@ -84,7 +86,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Slow motion | 1 | v10 recorded 1080p from a 120 fps sensor mode and saved it at quarter speed: 451 frames, none missing. |
 | Time lapse | 1 | v10 saved an accelerated 1080p clip from a 12-second recording. |
 
-**16 full + 9 partial × 0.5 + 5 unverified or missing × 0 = 20.5/30 (68%).** Full passes alone account for **16/30 (53%)**. The clips were 5 to 12 seconds long, silent and recorded in the dark. These are selected capture functions. Gallery editing and Google Lens are outside the count.
+**17 full + 9 partial × 0.5 + 4 unverified or missing × 0 = 21.5/30 (72%).** Full passes alone account for **17/30 (57%)**. The clips were 5 to 12 seconds long, silent and recorded in the dark. These are selected capture functions. Gallery editing and Google Lens are outside the count.
 
 ### App controls
 

@@ -6,7 +6,7 @@
 
 On 21 December 2026 the Pixel booted **`7.4.0-sm7150-sunfish-review6`** as its default. The fallback is `7.2.8-sm7150-sunfish-integ5h`. The Pixel 4a 5G (bramble) is a different device.
 
-**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. **v10** replaced it on 22 December with new sensor, camera and image processor drivers, followed the same day by v11 and v12b. v14 and **v16** came on 23 December; v16 is installed now. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
+**5h** and **5g** below refer to the December kernel builds integ5h and integ5g. **review6** is the installed 7.4 kernel. Camera build **v8q** replaced v8p on 21 December. **v10** replaced it on 22 December with new sensor, camera and image processor drivers, followed the same day by v11 and v12b. v14, v16 and **v17** came on 23 December; v17 is installed now. The earlier RAM trial used a different module set. November tests used earlier configurations, including separate voice and sensor software.
 
 [How to read the results](#stage-definitions) · **Working** means the operation passed on the installed setup.
 
