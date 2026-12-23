@@ -30,9 +30,11 @@ On the **Pixel 4a LTE** (`sunfish`, SM7150), BengalOS boots into Phosh and both 
 
 **20.5/30 points (68% coverage).** Sixteen functions passed in full and nine earned half credit. Image quality needs a separate comparison. Both sensors take full-size photos. The app merges a burst into a JPEG (seven frames in dim light) and saves the original exposure as a DNG.
 
-On 22 December camera build **v12b** became the default on review6. It replaces v10 and v11 and keeps their camera drivers. The installed app then went through its photo and video modes in a dark room: 26 checks passed, no video frame was missing and the image processor reported no failed frame. The first v12 build could not save a rear photo in complete darkness; v12b fixes that. Exposure, noise reduction and Night Sight now follow the stock camera’s own rules. Night photos, the tripod mode, Portrait and the 2× zoom run on the phone. They earn half credit until they are judged on real scenes. Flash, panorama, Photo Sphere and video stabilization are installed but unproven.
+On 22 December camera build **v12b** became the default on review6. It replaces v10 and v11 and keeps their camera drivers. The installed app then went through its photo and video modes in a dark room: 26 checks passed, no video frame was missing and the image processor reported no failed frame. The first v12 build could not save a rear photo in complete darkness; v12b fixes that. Exposure, noise reduction and Night Sight now follow the stock camera’s own rules. Night photos, the tripod mode, Portrait and the 2× zoom run on the phone. They earn half credit until they are judged on real scenes. Panorama, Photo Sphere and video stabilization are installed but unproven.
 
-On 23 December build **v14** became the default. A normal rear photo now uses frames taken before the press: the app was ready for the next one after 0.4 seconds and saved the file after 6. Flash photos use steady LED light and a merged burst, following the method found in Google’s camera. In a dark room 41 checks passed with no missing video frame and no failed image processor frame. Only the flash photo had light, so this run says nothing about picture quality in daylight.
+On 23 December build v14 became the default. A normal rear photo now uses frames taken before the press: the app was ready for the next one after 0.4 seconds and saved the file after 6. Flash photos use steady LED light and a merged burst, following the method found in Google’s camera. In a dark room 41 checks passed with no missing video frame and no failed image processor frame. Only the flash photo had light, so this run says nothing about picture quality in daylight.
+
+**v16** followed the same day and is installed now. Phase detection reads the binned video modes as the stock camera does, so on a still scene 1080p60 focus reached the sharpest point in 10 of 10 starts instead of none, and 1080p30 in 8 of 10. Google’s colour shading correction, which had never been switched on, now runs for every frame. The image processor driver keeps one command buffer per recording: nine one-minute recordings at 1080p30, 1080p60 and 4K30 lost no frame. 46 checks passed on the phone. One host test for time lapse length fails now and then.
 
 On 21 December the first 7.4 installation missed the front camera’s exposure result twice. Camera build **v8p** lets the matching measurement arrive one frame later. After a normal reboot the app saved a JPEG and DNG from each camera and returned to preview. The earlier **integ5g** and **integ5h** tests used Linux 7.2.8.
 
@@ -58,7 +60,7 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Live preview | 1 | v10 drew 28.5 fps on the rear camera and returned to preview after every capture. In the dark the front view slows to 18 fps for a longer exposure. The earlier intermittent rear restart timeout remains open. |
 | Rear 1080p with sound | 1 | A short clip decoded with both video and microphone tracks. |
 | Switch cameras | 1 | v10 switched from rear to front and back in the same session. |
-| Rear autofocus | 0.5 | v8q focused on a stationary board in about four seconds. Moving subjects and other distances remain untested. |
+| Rear autofocus | 0.5 | v16 found the sharpest point of a still scene in 10 of 10 starts in the photo view and at 1080p60, 8 of 10 at 1080p30. Moving subjects and other distances remain untested. |
 | Tap focus | 1 | In a hands-on test of v10 the camera focused where the picture was tapped. v12b applied a tap and returned to continuous focus by itself. Focus in dim light remains weak. |
 | Dual exposure controls | 0.5 | v10 has separate brightness and shadow sliders. A photo saved with shadows at +2 EV. Their effect on a lit scene hasn’t been measured. |
 | HDR+ | 0.5 | Both sensors merged four raw frames. No matched test of motion artifacts or retained highlights. |
@@ -75,10 +77,10 @@ Stock features come from [Google’s announcement](https://blog.google/intl/en-i
 | Top Shot | 1 | v10 offered five ranked moments and saved the one picked, at 756 × 1008. |
 | Panorama | 0 | A stitching tool with sweep guidance is installed. No sweep with the phone yet. |
 | Photo Sphere | 0 | A guided capture is installed. No sphere captured yet. |
-| Flash photo | 1 | In a completely dark room v14 saved a sharp, evenly lit 4032 × 3024 photo of a wooden shelf 11 seconds after the press. It was ready for the next one after 5 seconds. No photo of a person and no comparison with stock. |
+| Flash photo | 1 | In a dark room v16 saved two sharp, evenly lit 4032 × 3024 photos of a wooden shelf in matching colour, 8 seconds after the press. It was ready for the next one after about 2 seconds. With the phone lying flat after a cold start the stabilizer’s lens can swing and soften the picture. No photo of a person and no comparison with stock. |
 | Fused video stabilization | 0 | A gyroscope-based stabilizer is installed but stays off until this phone is calibrated. |
 | Rear 4K30 | 1 | v10 saved a 3840 × 2160 clip of 138 frames, none missing. |
-| Rear 1080p60 | 1 | v10 saved 272 frames, none missing. |
+| Rear 1080p60 | 1 | Eight short v16 clips and earlier one-minute recordings with the same driver had no frame missing. |
 | Slow motion | 1 | v10 recorded 1080p from a 120 fps sensor mode and saved it at quarter speed: 451 frames, none missing. |
 | Time lapse | 1 | v10 saved an accelerated 1080p clip from a 12-second recording. |
 
