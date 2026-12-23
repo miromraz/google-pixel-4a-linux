@@ -201,8 +201,8 @@ Only 18 MiB remained free on the test phone’s EFI partition. Check free space 
 | Component | Available material |
 | --- | --- |
 | U-Boot | [Pixel 4a review candidate](https://github.com/miromraz/u-boot/tree/6998f4795a352eead79f8a4fb26a91be6e37363b) and [cross-build instructions](https://github.com/miromraz/mobile-linux/blob/main/verification/README.md#qualcomm) |
-| Linux | [Earlier integration base](https://github.com/miromraz/linux/tree/56319b1e6c12cecd49de033852b0e0f15fccb1f3) and [six microphone changes](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b). This combination has not been built or booted. |
-| Distribution | [Earlier Mobian port](https://github.com/miromraz/mobian-pixel4a-port) for historical context. The current BengalOS recipe and complete kernel series are still under publication review. |
+| Linux | Installed kernel: [exact source snapshot](https://github.com/miromraz/linux/tree/sunfish/kernel-7.4-review6) and [its history on 7.4-rc7](https://github.com/miromraz/linux/tree/sunfish/kernel-7.4-rc7), which differs in four files. Camera drivers of build v19: [camera-20261223](https://github.com/miromraz/linux/tree/sunfish/camera-20261223). Older: [integration base](https://github.com/miromraz/linux/tree/56319b1e6c12cecd49de033852b0e0f15fccb1f3) and [six microphone changes](https://github.com/miromraz/linux/tree/9c553ca1bce34972a19b331c616c7393a3c0204b). The two older parts together have not been built or booted. |
+| Distribution | [Earlier Mobian port](https://github.com/miromraz/mobian-pixel4a-port) for historical context. The current BengalOS recipe is still under publication review. |
 
 The working boot chain starts with Google’s bootloader, then U-Boot and systemd-boot. The public U-Boot candidate linked above predates the USB clock fix. On this handset, starting an earlier build from Fastboot masked a USB console failure that appeared when the same build was installed.
 
